@@ -1,0 +1,40 @@
+from datetime import datetime
+import csv
+
+# 
+
+class Student:
+    """Represents a student with a unique ID and name."""
+    def __init__(self, student_id: str, name: str):
+        self.student_id = student_id
+        self.name = name
+
+    def __str__(self):
+        return f"ID: {self.student_id}, Name: {self.name}"
+
+class AttendanceSession:
+    """Represents a single class session where attendance is taken."""
+    def __init__(self, course_name: str, session_date: str, session_id: str):
+        self.course_name = course_name
+        self.session_date = session_date  # e.g., "2025-11-01"
+        self.session_id = session_id
+        # Dictionary to store attendance status: {student_id: AttendanceRecord object}
+        self.records = {}
+
+    def mark_attendance(self, student_id: str, status: str = "Present"):
+        """Marks attendance for a student in this session."""
+        timestamp = datetime.now().strftime("%H:%M:%S")
+        record = AttendanceRecord(student_id, self.session_id, status, timestamp)
+        self.records[student_id] = record
+        return f"Attendance marked for {student_id}: {status} at {timestamp}"
+
+    def get_attendance_report(self):
+        """Returns a list of attendance records for the session."""
+        return [str(record) for record in self.records.values()]
+
+    def __str__(self):
+        return f"Session ID: {self.session_id}, Course: {self.course_name}, Date: {self.session_date}"
+
+class AttendanceRecord:
+    """Represents a student's record for a specific session."""
+    def __init__(self, student_id: str, session
